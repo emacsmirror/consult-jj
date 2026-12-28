@@ -1,5 +1,7 @@
 ;;; consult-jj-capfs.el --- Completion at point for revset operands -*- lexical-binding: t; -*-
 
+;; Copyright (C) 2026 Lance Bergeron
+
 ;; Author: Lance Bergeron <@lanceberge>
 ;; Keywords: vc, tools, convenience
 

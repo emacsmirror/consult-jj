@@ -1,5 +1,7 @@
 ;;; consult-jj-diff-hl.el --- Diff-HL integration for consult-jj -*- lexical-binding: t; -*-
 
+;; Copyright (C) 2026 Lance Bergeron
+
 ;; Author: Lance Bergeron <@lanceberge>
 ;; Assisted-By: Codex:GPT Sol
 ;; URL: https://github.com/lanceberge/consult-jj
