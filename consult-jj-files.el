@@ -305,9 +305,9 @@ INITIAL-NARROW is the Consult narrow key to activate when the picker opens."
 ;;;###autoload
 (defun consult-jj-modified-files (&optional initial-narrow)
   "Pick a modified file in the current project with Consult preview.
-Type c SPC for conflicted files, n SPC for new files, r SPC for renamed
-files, or d SPC for deleted files.  INITIAL-NARROW specifies a Consult
-narrow key to activate when the picker opens.
+Type c SPC for conflicted files, m SPC for edits to existing files,
+n SPC for new files, r SPC for renamed files, or d SPC for deleted files.
+INITIAL-NARROW specifies a Consult narrow key to activate when the picker opens.
 Files come from the Jujutsu working-copy commit `@'.  With a universal prefix,
 prompt for a source commit and browse the files introduced by that commit."
   (interactive)
@@ -364,8 +364,8 @@ prompt for a source commit and browse the files introduced by that commit."
                                          consult-jj-file-annotations)
          :require-match t
          :sort nil
-         :narrow '(:keys ((?c . "Conflicted") (?n . "New")
-                          (?r . "Renamed") (?d . "Deleted"))
+         :narrow '(:keys ((?c . "Conflicted") (?m . "Modified")
+                          (?n . "New") (?r . "Renamed") (?d . "Deleted"))
                          :predicate consult-jj--modified-file-narrow-p)
          :initial-narrow initial-narrow
          :lookup #'consult-jj--lookup-modified-file
@@ -493,6 +493,7 @@ When HUNKS is supplied, browse those hunk candidates from one revision."
   (let ((file (get-text-property 0 'consult-jj-modified-file candidate)))
     (pcase consult--narrow
       (?c (consult-jj-modified-file-conflicted-p file))
+      (?m (eq (consult-jj-modified-file-status file) 'modified))
       (?n (eq (consult-jj-modified-file-status file) 'added))
       (?r (eq (consult-jj-modified-file-status file) 'renamed))
       (?d (memq (consult-jj-modified-file-status file) '(removed deleted))))))

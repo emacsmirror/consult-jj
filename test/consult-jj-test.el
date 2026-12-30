@@ -212,7 +212,9 @@
                      (consult-jj-modified-file-create :before-path "old" :after-path "three"
                                                       :status 'renamed)
                      (consult-jj-modified-file-create :before-path "four" :status 'removed)
-                     (consult-jj-modified-file-create :before-path "five" :status 'deleted)))
+                     (consult-jj-modified-file-create :before-path "five" :status 'deleted)
+                     (consult-jj-modified-file-create :before-path "six" :after-path "six"
+                                                      :status 'modified)))
         (consult-async-split-style 'perl)
         (consult-jj-modified-files-preview-style 'none)
         (consult-jj-conflicted-files-preview-style 'none))
@@ -240,10 +242,11 @@
                            nil t))
                       (ert-simulate-keys (kbd keys)
                                          (funcall (or command #'consult-jj-modified-files)))))))
-        (let ((all '("" ("one" "two" "three" "four" "five"))))
+        (let ((all '("" ("one" "two" "three" "four" "five" "six"))))
           (should (equal (prompt-state-after "C-e") all))
           (should (equal (prompt-state-after "c SPC DEL C-e") all)))
         (should (equal (prompt-state-after "c SPC C-e") '("" ("two"))))
+        (should (equal (prompt-state-after "m SPC C-e") '("" ("six"))))
         (should (equal (prompt-state-after "n SPC C-e") '("" ("one" "two"))))
         (should (equal (prompt-state-after "r SPC C-e") '("" ("three"))))
         (should (equal (prompt-state-after "d SPC C-e") '("" ("four" "five"))))
